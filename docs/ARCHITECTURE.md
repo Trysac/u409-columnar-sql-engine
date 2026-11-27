@@ -15,8 +15,10 @@ caller code --> package columnarsqlengine (repository root)
 
 - **Public API**: every exported identifier of the root package. Unexported identifiers and
   `internal/` packages may change without a major version.
-- **Errors**: invalid input returns an error; exported sentinel errors (such as `ErrBlank`) let
-  callers branch with `errors.Is`. The library never panics on input, prints or exits.
+- **Errors**: engine errors are `*interfaces.EngineError` values with a stable `Code` (the
+  `interfaces.Err*` constants, such as `syntax_error`, `table_not_found` or `limit_exceeded`) and a
+  message; callers branch with `errors.As` and compare the code. The library never panics on
+  input, prints or exits.
 - **Side effects**: none. If a feature needs I/O, accept an interface (`io.Reader` or a small
   custom one) instead of opening resources, and record the choice in an ADR.
 
