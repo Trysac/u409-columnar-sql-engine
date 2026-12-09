@@ -87,6 +87,21 @@ This program is the package's runnable `Example`, so `go test` checks that its o
 documented. `Engine.Explain(ctx, sql, true)` returns the optimized physical plan with the rows,
 batches and time each operator observed.
 
+### Command line
+
+`cmd/columnarsqlengine` runs a query over CSV files from the shell:
+
+```sh
+go run ./cmd/columnarsqlengine -csv orders=orders.csv -query "SELECT count(*) FROM orders" -format json
+```
+
+Flags: `-csv` (comma-separated `table=path`), `-query`, `-explain` and `-analyze`, `-format` (`table`, `csv` or
+`json`), `-max-scan-bytes`, `-batch-size`, `-max-memory`, and `-print-metrics` to write Prometheus metrics
+(`internal/metrics`, built on u135-exporter-kit) after the run.
+
+`test/conformance` checks the 22 TPC-H queries and 10,000 generated queries against SQLite and DuckDB;
+`ci/conformance-setup.sh` installs the reference engines in CI.
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
