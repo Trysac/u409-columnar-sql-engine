@@ -2,22 +2,13 @@
 
 ## Threat model
 
-`github.com/Trysac/u409-columnar-sql-engine` is a pure library without I/O. The main risks are:
+This package performs execution of system commands, which introduces specific risks that are mitigated in the following ways:
 
-- **Supply chain**: a compromised dependency or CI action. Mitigation: standard library only,
-  `go.sum` verification, `govulncheck` in the local gates, Dependabot weekly updates, actions
-  pinned by commit SHA, minimal workflow permissions.
-- **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
-  and in CI; `.env` files are git-ignored.
-- **Insecure code**: disabled TLS verification, weak crypto, command injection. Mitigation: a
-  `security` gate (gosec, high severity fails, `#nosec` ignored); fix the code instead of silencing
-  it.
-- **Untrusted input**: callers may pass hostile strings. Mitigation: validate input and return
-  explicit errors; never use `unsafe` or `os/exec` with untrusted data.
+- **Command Injection**: The `ExternalCLIRunner` constructs commands using `exec.Command`. It avoids shell interpretation by passing arguments as a slice. User-provided queries must be validated, and the system enforces `MaxQueryBytes` (65,536) to prevent excessive memory allocation or command-line buffer overflows.
+- **Denial of Service**: The suite uses `context.Context` for all operations. If a query hangs or exceeds reasonable execution time, the caller is expected to cancel the context, which the suite respects at every loop iteration.
+- **Dependency Risks**: The package uses only the standard library (`os/exec`, `encoding/csv`, `bytes`, etc.), minimizing the attack surface from third-party supply chains.
 
-## Publishing
+## Limits
 
-Releases are git tags served through the Go module proxy and checksum database. No registry token
-is stored in the repository.
-
-To report a vulnerability, see [SECURITY.md](../SECURITY.md).
+- The suite does not provide isolation for the external binaries (e.g., sandboxing); they run with the permissions of the user executing the test. Ensure the environment running these tests is trusted.
+- Only CSV output is supported; parsing non-standard output is not defended against.

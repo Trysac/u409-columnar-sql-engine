@@ -1,16 +1,14 @@
-# columnar-sql-engine
+# columnar-sql-engine conformance suite
 
-> Embeddable columnar SQL query engine in Go with vectorized batch execution, a rule-based optimizer, CSV tables and three-valued NULL logic. Go module `github.com/Trysac/u409-columnar-sql-engine`, package `columnarsqlengine`, MIT licensed,
-> Go >= 1.23, standard library only.
+> Implementation of TPC-H (22 queries) and differential query (10,000 queries) validation against SQLite and DuckDB.
+
+## Key Modules
+
+- `test/conformance`: Main package containing the test framework, normalization logic, and CLI runners.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
-- [Architecture](docs/ARCHITECTURE.md): shape of the package and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
-
-## Optional
-
-- [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [README](README.md): Usage and API overview
+- [Architecture](docs/ARCHITECTURE.md): Design of runners and equality logic
+- [Security](docs/SECURITY.md): Command execution and resource limits
+- [Testing](docs/TESTING.md): Suite coverage and integration testing guide

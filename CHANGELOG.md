@@ -9,6 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added `cmd/columnarsqlengine` CLI with `u135-exporter-kit` Prometheus metrics (`internal/metrics`) and the TPC-H / 10000-query differential conformance suite (`test/conformance`, `ci/conformance-setup.sh`).
 - Implement top-level columnar SQL Engine API, CSV table registration, query cursor, and golden query suite
 - Implement physical query planner, rule-based optimizer, and EXPLAIN plan formatter with execution metrics.
 - Add vectorized execution operators, expressions evaluator, three-valued logic, hash aggregation and join

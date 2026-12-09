@@ -1,15 +1,12 @@
-# columnar-sql-engine
+# conformance
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/Trysac/u409-columnar-sql-engine.svg)](https://pkg.go.dev/github.com/Trysac/u409-columnar-sql-engine)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/u409-columnar-sql-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/u409-columnar-sql-engine/actions/workflows/ci.yml)
 
-Embeddable columnar SQL query engine in Go with vectorized batch execution, a rule-based optimizer, CSV tables and three-valued NULL logic.
+This package implements a robust conformance testing suite for the columnar SQL engine. It provides automated verification against TPC-H benchmarks and differential testing queries, ensuring functional parity with established engines like SQLite and DuckDB.
 
 ## Problem
 
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Validating SQL engine correctness is error-prone due to differences in output formatting, NULL handling, and type conversion across systems. Developers often rely on brittle shell scripts that fail to provide programmatic validation or structured error reporting. This package provides a Go-native conformance framework to automate query execution and result comparison.
 
 ## Install
 
@@ -17,39 +14,37 @@ they do today without it. Replace this paragraph when the first real feature lan
 go get github.com/Trysac/u409-columnar-sql-engine
 ```
 
-Requires Go 1.23 or newer. No dependencies outside the standard library.
-
 ## Usage
 
 ```go
-package main
+import "github.com/Trysac/u409-columnar-sql-engine/test/conformance"
 
-import (
-	"errors"
-	"fmt"
-
-	"github.com/Trysac/u409-columnar-sql-engine"
-)
-
-func main() {
-	// Normalize trims surrounding whitespace and lower-cases the text.
-	out, _ := columnarsqlengine.Normalize("  Hello World ")
-	fmt.Println(out) // -> "hello world"
-
-	// Blank input is rejected explicitly instead of returning an empty string.
-	if _, err := columnarsqlengine.Normalize("   "); errors.Is(err, columnarsqlengine.ErrBlank) {
-		fmt.Println("rejected:", err)
-	}
+// Run a suite against an external SQLite binary
+runner := &conformance.ExternalCLIRunner{
+    EngineName: "SQLite",
+    Binary:     "sqlite3",
+    Args:       []string{"-csv", "-noheader", ":memory:"},
+}
+ctx := context.Background()
+report, _ := conformance.RunTPCHSuite(ctx, 0.1, myEngine, runner, runner)
+if !report.Passed() {
+    fmt.Printf("Failed queries: %v\n", report.Mismatches)
 }
 ```
 
-## Documentation
+## Public API Summary
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+- `QueryRunner`: Interface for executing SQL queries and returning string-based result sets.
+- `RunTPCHSuite`: Executes the 22 TPC-H benchmark queries and reports matches/mismatches.
+- `RunDifferentialSuite`: Runs random generated SQL queries to compare engine results against references.
+- `ExternalCLIRunner`: Executes system binaries (e.g., `sqlite3`, `duckdb`) and parses CSV output.
+- `NormalizeCell`: Standardizes scalar values (nulls, numbers) to allow safe comparison.
+- `MaxQueryBytes`: 65,536 bytes limit per query.
 
-## License
+## Why not shell scripts?
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+While shell scripts are simpler to write, they are difficult to maintain, do not handle cross-engine output normalization (like CSV vs. tab-delimited or NULL representation differences), and make programmatic pass/fail criteria enforcement significantly harder. This package allows integration of conformance testing directly into the Go build pipeline.
+
+## Security
+
+See [docs/SECURITY.md](docs/SECURITY.md).
