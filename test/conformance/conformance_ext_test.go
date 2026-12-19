@@ -113,7 +113,7 @@ func TestExternalDifferentialConformance(t *testing.T) {
 	eng := openEngine(t)
 	csvs := conformance.DifferentialCSV()
 	for _, tb := range conformance.DifferentialTables() {
-		if err := eng.RegisterCSV(tb.Name, strings.NewReader(csvs[tb.Name]), tb.Schema()); err != nil {
+		if err := eng.RegisterCSV(tb.Name, strings.NewReader(tb.Header()+csvs[tb.Name]), tb.Schema()); err != nil {
 			t.Fatalf("registering %s: %v", tb.Name, err)
 		}
 	}

@@ -690,8 +690,17 @@ func registerFile(e interfaces.EngineAPI, tb Table, path string) error {
 		return err
 	}
 	defer func() { _ = f.Close() }()
-	var r io.Reader = f
+	r := io.MultiReader(strings.NewReader(tb.Header()), f)
 	return e.RegisterCSV(tb.Name, r, tb.Schema())
+}
+
+// Header returns the CSV header line the engine requires before the headerless data rows.
+func (t Table) Header() string {
+	names := make([]string, len(t.Columns))
+	for i, c := range t.Columns {
+		names[i] = c.Name
+	}
+	return strings.Join(names, ",") + "\n"
 }
 
 // NewSQLiteRunner returns a runner over a SQLite database file.
