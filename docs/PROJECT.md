@@ -91,3 +91,34 @@ Total: $0.3134. Prices: Anthropic list prices.
 | fix-1 | gemini-3.8-flash | no | 91955 | 763 | 0 | 883759 | 0.1381 |
 
 Total: $1.2028. Prices: Anthropic list prices.
+
+## Factory run columnar-sql-engine-conformance-real (measured from API usage)
+
+| Date (UTC) | Phase | Model | Batch | Input | Output | Cache write | Cache read | Cost (USD) |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-19 | generation | claude-sonnet-5-5 | no | 19814 | 51989 | 0 | 2728 | 0.5598 |
+| 2026-12-19 | fix-1 | claude-sonnet-5-5 | no | 14 | 1309 | 27616 | 95613 | 0.1456 |
+| 2026-12-19 | fix-2 | claude-sonnet-5-5 | no | 12 | 1101 | 20741 | 89698 | 0.1072 |
+| 2026-12-19 | fix-3 | claude-sonnet-5-5 | no | 18 | 4496 | 19126 | 190612 | 0.1837 |
+| 2026-12-19 | audit | claude-sonnet-5-5 | no | 8 | 5027 | 45207 | 69338 | 0.1702 |
+| 2026-12-19 | fix-4 | claude-sonnet-5-5 | no | 22 | 3886 | 13548 | 210435 | 0.1637 |
+
+Total: $1.3303. Prices: Anthropic list prices. Providers serve the current version of each model id, so the date tells which version answered; versions, launch stages and price sources per line are in the factory's model register (docs/MODELS.md).
+
+### Run summary
+
+| Field | Value |
+|---|---|
+| Configuration | line default |
+| Generation model | claude-sonnet-5-5 |
+| Generation effort | line default |
+| Fix rounds | 4 |
+| Elapsed (queue to ready) | 127.0 min |
+
+| Round | Gate results |
+|---|---|
+| 0 | format ok, vet failed |
+| 1 | format ok, vet ok, security ok, tests ok, docs ok, secrets ok, vulnerabilities ok |
+| 2 | format ok, vet ok, security ok, tests ok, docs ok, secrets ok, vulnerabilities ok |
+| 3 | format ok, vet ok, security ok, tests ok, docs ok, secrets ok, vulnerabilities ok |
+| 4 | format ok, vet ok, security ok, tests ok, docs ok, secrets ok, vulnerabilities ok |

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`github.com/Trysac/u409-columnar-sql-engine` is a small, dependency-free Go library: Embeddable columnar SQL query engine in Go with vectorized batch execution, a rule-based optimizer, CSV tables and three-valued NULL logic.
+`github.com/Trysac/u409-columnar-sql-engine` is a small Go library whose only dependency is `u135-exporter-kit`: Embeddable columnar SQL query engine in Go with vectorized batch execution, a rule-based optimizer, CSV tables and three-valued NULL logic.
 
 ## Shape
 

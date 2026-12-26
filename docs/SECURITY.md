@@ -4,8 +4,8 @@
 
 `github.com/Trysac/u409-columnar-sql-engine` is a pure library without I/O. The main risks are:
 
-- **Supply chain**: a compromised dependency or CI action. Mitigation: standard library only,
-  `go.sum` verification, `govulncheck` in the local gates, Dependabot weekly updates, actions
+- **Supply chain**: a compromised dependency or CI action. Mitigation: one own dependency (`u135-exporter-kit`),
+  `go.sum` verification, `govulncheck` in the local gates, updates applied by hand, actions
   pinned by commit SHA, minimal workflow permissions.
 - **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
   and in CI; `.env` files are git-ignored.

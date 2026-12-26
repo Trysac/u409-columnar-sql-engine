@@ -9,6 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Conformance suite now runs the real engine against SQLite and DuckDB on generated TPC-H data and seeded differential queries, computes the match count from the run and reads known mismatches from docs/TESTING.md; the canned-row ReferenceRunner is removed.
 - Export the engine from the root package (`New`, `Open`, `Engine`, `Options`, `DataType` and column types), so it can be used outside this module, with a runnable `Example`
 - Added `cmd/columnarsqlengine` CLI with `u135-exporter-kit` Prometheus metrics (`internal/metrics`) and the TPC-H / 10000-query differential conformance suite (`test/conformance`, `ci/conformance-setup.sh`).
 - Implement top-level columnar SQL Engine API, CSV table registration, query cursor, and golden query suite

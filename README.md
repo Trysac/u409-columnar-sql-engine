@@ -20,7 +20,8 @@ replacement for a database server.
 go get github.com/Trysac/u409-columnar-sql-engine
 ```
 
-Requires Go 1.23 or newer. No dependencies outside the standard library.
+Requires Go 1.23 or newer. Its only dependency is
+[u135-exporter-kit](https://github.com/Trysac/u135-exporter-kit), which uses just the standard library.
 
 ## Usage
 
